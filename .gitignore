@@ -1,0 +1,47 @@
+# Python & Sanal Ortam
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend derleme çıktıları
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# IDE & İşletim Sistemi
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Geçici çıktı ve log dosyaları
+*.log
+*.tmp
+tmp/
+exports/
+output/
+HUKASIS_Risk_Raporu_*.pdf
+HUKASIS_Revize_*.docx
+
+# Ortam değişkenleri
+.env
+.env.local
+
+# Örnek test sözleşmeleri depoda tutulur
+!data/raw/ornek_is_sozlesmesi.docx
+!data/raw/ornek_kira_sozlesmesi.docx
+!data/raw/ornek_gizlilik_sozlesmesi.docx
