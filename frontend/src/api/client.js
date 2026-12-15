@@ -1,4 +1,5 @@
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+const DEFAULT_HEADERS = { "ngrok-skip-browser-warning": "true" };
 
 export const RISK_LABELS = {
   RED: "Yüksek Risk",
@@ -50,7 +51,8 @@ export function getClauseDisplayNumber(clause) {
 
 export async function analyzeSample(contractType = "is") {
   const res = await fetch(
-    `${API_BASE}/api/analyze-sample?contract_type=${encodeURIComponent(contractType)}`
+    `${API_BASE}/api/analyze-sample?contract_type=${encodeURIComponent(contractType)}`,
+    { headers: DEFAULT_HEADERS }
   );
   const data = await res.json();
   if (!res.ok) throw new Error(data.detail || "Örnek sözleşme yüklenemedi.");
@@ -62,7 +64,11 @@ export async function analyzeFile(file, contractType = "auto") {
   formData.append("file", file);
   formData.append("contract_type", contractType);
 
-  const res = await fetch(`${API_BASE}/api/analyze`, { method: "POST", body: formData });
+  const res = await fetch(`${API_BASE}/api/analyze`, {
+    method: "POST",
+    headers: DEFAULT_HEADERS,
+    body: formData,
+  });
   const data = await res.json();
   if (!res.ok) throw new Error(data.detail || "Analiz başarısız oldu.");
   return data;
@@ -71,7 +77,7 @@ export async function analyzeFile(file, contractType = "auto") {
 export async function askQuestionApi(analysisId, question) {
   const res = await fetch(`${API_BASE}/api/ask`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { ...DEFAULT_HEADERS, "Content-Type": "application/json" },
     body: JSON.stringify({ analysis_id: analysisId, question: question.trim() }),
   });
   const data = await res.json();
@@ -80,13 +86,15 @@ export async function askQuestionApi(analysisId, question) {
 }
 
 export async function fetchHistory() {
-  const res = await fetch(`${API_BASE}/api/history`);
+  const res = await fetch(`${API_BASE}/api/history`, { headers: DEFAULT_HEADERS });
   if (!res.ok) throw new Error("Geçmiş yüklenemedi.");
   return res.json();
 }
 
 export async function fetchAnalysisById(analysisId) {
-  const res = await fetch(`${API_BASE}/api/analysis/${analysisId}`);
+  const res = await fetch(`${API_BASE}/api/analysis/${analysisId}`, {
+    headers: DEFAULT_HEADERS,
+  });
   const data = await res.json();
   if (!res.ok) throw new Error(data.detail || "Analiz kaydı bulunamadı.");
   return data;
@@ -94,7 +102,7 @@ export async function fetchAnalysisById(analysisId) {
 
 export async function downloadExportFile(url, fallbackName) {
   const targetUrl = /^https?:\/\//i.test(url) ? url : `${API_BASE}${url}`;
-  const res = await fetch(targetUrl);
+  const res = await fetch(targetUrl, { headers: DEFAULT_HEADERS });
   if (!res.ok) {
     const errData = await res.json().catch(() => ({}));
     throw new Error(errData.detail || "Dosya oluşturulamadı.");
