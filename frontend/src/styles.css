@@ -359,17 +359,29 @@ body {
   border-color: var(--text-muted);
 }
 
-.type-select-wrap {
+.type-select-wrap,
+.type-badge-static {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 0 8px;
+  padding: 0 10px;
   height: 31px;
   font-size: 12px;
   color: var(--text-muted);
+}
+
+.type-badge-static {
+  user-select: none;
+  cursor: default;
+}
+
+.type-badge-value {
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 12.5px;
 }
 
 .type-select-label {

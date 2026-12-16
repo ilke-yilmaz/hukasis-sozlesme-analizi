@@ -114,7 +114,7 @@ export default function App() {
       setBanner({ message: "", type: "info" });
       try {
         const data = await analyzeSample(ctype);
-        applyReport(data);
+        applyReport({ ...data, is_sample: true });
         if (redirectToPanel) {
           navigate("/panel");
         }
@@ -167,7 +167,7 @@ export default function App() {
 
     try {
       const data = await analyzeFile(file, chosenType || contractType || "auto");
-      applyReport(data);
+      applyReport({ ...data, is_sample: false });
       navigate("/panel");
     } catch (err) {
       setBanner({
@@ -334,6 +334,8 @@ export default function App() {
           <Topbar
             activeView={activeView}
             fileName={report?.file_name}
+            isUploadedDoc={report?.is_sample === false}
+            contractTypeLabel={report?.contract_type_label}
             theme={theme}
             onToggleTheme={() =>
               setTheme((prev) => (prev === "dark" ? "light" : "dark"))

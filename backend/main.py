@@ -77,7 +77,10 @@ def _safe_ascii_filename(name: str) -> str:
 
 
 def _run_full_pipeline(
-    file_path: str, file_name: str, contract_type: str = "is"
+    file_path: str,
+    file_name: str,
+    contract_type: str = "is",
+    is_sample: bool = False,
 ) -> dict[str, Any]:
     """Parser + Kural Motoru (Alan Doğrulama & Çapraz Çelişki dahil) + Türkçe NLP (NER) katmanlarını birleştirir."""
     full_text = parse_document(file_path)
@@ -94,6 +97,7 @@ def _run_full_pipeline(
     response_payload = {
         "analysis_id": analysis_id,
         "file_name": file_name,
+        "is_sample": is_sample,
         "document_title": doc_title,
         "analyzed_at": analyzed_at,
         "contract_type": rule_result["contract_type"],
@@ -146,7 +150,9 @@ def analyze_sample_contract(
             status_code=404,
             detail=f"Örnek sözleşme bulunamadı: {sample_path}",
         )
-    return _run_full_pipeline(str(sample_path), sample_path.name, contract_type=ctype)
+    return _run_full_pipeline(
+        str(sample_path), sample_path.name, contract_type=ctype, is_sample=True
+    )
 
 
 @app.post("/analyze")
@@ -179,7 +185,9 @@ async def analyze_uploaded_contract(
             tmp.write(content)
             tmp_path = tmp.name
 
-        return _run_full_pipeline(tmp_path, file.filename, contract_type=ctype)
+        return _run_full_pipeline(
+            tmp_path, file.filename, contract_type=ctype, is_sample=False
+        )
     except HTTPException:
         raise
     except ValueError as exc:

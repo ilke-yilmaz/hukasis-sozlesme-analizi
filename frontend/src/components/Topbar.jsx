@@ -3,6 +3,8 @@ import { VIEW_LABELS } from "../api/client";
 export default function Topbar({
   activeView,
   fileName,
+  isUploadedDoc,
+  contractTypeLabel,
   theme,
   onToggleTheme,
   contractType,
@@ -56,19 +58,28 @@ export default function Topbar({
           )}
         </button>
 
-        <label className="type-select-wrap" htmlFor="topbar-contract-type" title="Sözleşme Türü">
-          <span className="type-select-label">Tür</span>
-          <select
-            id="topbar-contract-type"
-            className="type-select"
-            value={contractType}
-            onChange={(e) => onContractTypeChange(e.target.value)}
-          >
-            <option value="is">İş Sözleşmesi</option>
-            <option value="kira">Kira Sözleşmesi</option>
-            <option value="nda">Gizlilik Sözleşmesi (NDA)</option>
-          </select>
-        </label>
+        {isUploadedDoc ? (
+          <div className="type-badge-static" title="Yüklenen belgenin sözleşme türü">
+            <span className="type-select-label">Tür</span>
+            <span className="type-badge-value">
+              {contractTypeLabel || "Sözleşme"}
+            </span>
+          </div>
+        ) : (
+          <label className="type-select-wrap" htmlFor="topbar-contract-type" title="Örnek Sözleşme Türü">
+            <span className="type-select-label">Tür</span>
+            <select
+              id="topbar-contract-type"
+              className="type-select"
+              value={contractType}
+              onChange={(e) => onContractTypeChange(e.target.value)}
+            >
+              <option value="is">İş Sözleşmesi</option>
+              <option value="kira">Kira Sözleşmesi</option>
+              <option value="nda">Gizlilik Sözleşmesi (NDA)</option>
+            </select>
+          </label>
+        )}
 
         <button className="btn btn-outline" type="button" onClick={onOpenUpload}>
           <span>+ Yeni İnceleme</span>
