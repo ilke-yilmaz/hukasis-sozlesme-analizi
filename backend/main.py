@@ -159,7 +159,7 @@ def analyze_sample_contract(
 @app.post("/api/analyze")
 async def analyze_uploaded_contract(
     file: UploadFile = File(...),
-    contract_type: str = Form(default="is"),
+    contract_type: str = Form(default="auto"),
 ) -> dict[str, Any]:
     if not file.filename:
         raise HTTPException(status_code=400, detail="Geçerli bir dosya adı gönderilmedi.")
@@ -176,7 +176,7 @@ async def analyze_uploaded_contract(
         raise HTTPException(status_code=400, detail="Yüklenen dosya boş.")
 
     ctype = contract_type.lower().strip()
-    if ctype not in {"is", "kira", "nda", "auto"}:
+    if ctype not in {"is", "kira", "nda", "satis", "auto"}:
         ctype = "auto"
 
     tmp_path = None

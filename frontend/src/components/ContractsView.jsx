@@ -8,7 +8,7 @@ export default function ContractsView({
   onLoadSample,
   onOpenHistoryItem,
 }) {
-  const [selectedType, setSelectedType] = useState(defaultContractType || "is");
+  const [selectedType, setSelectedType] = useState("auto");
   const [dragOver, setDragOver] = useState(false);
 
   const handleDragOver = (e) => {
@@ -74,10 +74,11 @@ export default function ContractsView({
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
             >
+              <option value="auto">Otomatik Algıla (İlk Sayfadan — Önerilen)</option>
               <option value="is">İş Sözleşmesi (4857 / TBK / KVKK)</option>
               <option value="kira">Kira Sözleşmesi (TBK m. 342-352)</option>
               <option value="nda">Gizlilik Sözleşmesi (NDA)</option>
-              <option value="auto">Otomatik Algıla</option>
+              <option value="satis">Satış Sözleşmesi (TBK m. 207-281)</option>
             </select>
           </div>
 

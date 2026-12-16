@@ -316,3 +316,42 @@ def test_domain_validation_rejects_non_contract_documents():
     ]
     with pytest.raises(ValueError, match="geçerli bir hukuki sözleşme"):
         engine.analyze_clauses(handbook_clauses, contract_type="auto")
+
+
+def test_first_page_header_auto_detects_kira_and_satis():
+    engine = ContractRuleEngine()
+
+    kira_full_text = """KİRA SÖZLEŞMESİ
+Kiralayan: Mehmet Demir
+Kiracı: Ayşe Kaya
+Kiralanan: Ankara Çankaya mesken dairesi
+1. KİRA BEDELİ
+Kira bedelleri her ayın beşinci günü akşamına kadar kiralayanın banka hesabına ödenir.
+2. ÖZEL KOŞULLAR
+Kiralanan alt kiraya verilemez. İşbu kira sözleşmesinde yer almayan hususlarda 6098 sayılı Borçlar Kanunu hükümleri geçerlidir."""
+    kira_clauses = split_into_clauses(kira_full_text)
+
+    # Hem 'auto' ile hem yanlışlıkla 'is' gönderilse bile ilk sayfa başlığından 'kira' algılanmalı
+    res_auto = engine.analyze_clauses(kira_clauses, contract_type="auto", full_text=kira_full_text)
+    assert res_auto["contract_type"] == "kira"
+    assert res_auto["contract_type_label"] == "Kira Sözleşmesi"
+
+    res_override = engine.analyze_clauses(kira_clauses, contract_type="is", full_text=kira_full_text)
+    assert res_override["contract_type"] == "kira"
+
+    satis_full_text = """TAŞINIR SATIŞ SÖZLEŞMESİ
+MADDE 1 - TARAFLAR
+Satıcı: Beta Makine A.Ş. ile Alıcı: Gama Sanayi Ltd. Şti. arasında akdedilmiştir.
+MADDE 2 - SATIŞ BEDELİ VE AYIP
+Toplam satış bedeli 500.000 TL olup, satıcı hiçbir ayıptan sorumlu değildir ve ödenen tutarlar hiçbir şekilde iade edilmez."""
+    satis_clauses = split_into_clauses(satis_full_text)
+    res_satis = engine.analyze_clauses(satis_clauses, contract_type="auto", full_text=satis_full_text)
+    assert res_satis["contract_type"] == "satis"
+    assert res_satis["contract_type_label"] == "Satış Sözleşmesi"
+    satis_rule_ids = {
+        f["rule_id"]
+        for cl in res_satis["clause_analyses"]
+        for f in cl["findings"]
+    }
+    assert "SALES_DEFECT_WAIVER_INVALID" in satis_rule_ids
+    assert "SALES_UNFAIR_FORFEITURE_OR_TERMINATION" in satis_rule_ids

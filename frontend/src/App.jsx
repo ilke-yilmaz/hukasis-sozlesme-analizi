@@ -56,7 +56,7 @@ export default function App() {
   const [qaThinking, setQaThinking] = useState(false);
 
   const fileInputRef = useRef(null);
-  const pendingUploadTypeRef = useRef("is");
+  const pendingUploadTypeRef = useRef("auto");
   const initialLoadedRef = useRef(false);
 
   // Tema senkronizasyonu
@@ -166,7 +166,7 @@ export default function App() {
     setBanner({ message: "", type: "info" });
 
     try {
-      const data = await analyzeFile(file, chosenType || contractType || "auto");
+      const data = await analyzeFile(file, chosenType || "auto");
       applyReport({ ...data, is_sample: false });
       navigate("/panel");
     } catch (err) {
@@ -180,7 +180,7 @@ export default function App() {
   };
 
   const triggerFilePicker = (chosenType) => {
-    pendingUploadTypeRef.current = chosenType || contractType;
+    pendingUploadTypeRef.current = chosenType || "auto";
     fileInputRef.current?.click();
   };
 

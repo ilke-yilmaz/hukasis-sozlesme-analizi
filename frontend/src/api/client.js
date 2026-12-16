@@ -36,6 +36,13 @@ export const QUICK_QUESTIONS_BY_TYPE = {
     "Sözleşmede eksik zorunlu maddeler neler?",
     "Maddeler arasında çelişki var mı?",
   ],
+  satis: [
+    "Satış bedeli ne kadardır?",
+    "En yüksek riskli madde hangisi?",
+    "Sadece riskli maddeleri en riskliden en güvenliye sırala.",
+    "Sözleşmede eksik zorunlu maddeler neler?",
+    "Maddeler arasında çelişki var mı?",
+  ],
 };
 
 export function getRiskColor(level) {

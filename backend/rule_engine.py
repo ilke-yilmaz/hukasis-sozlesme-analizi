@@ -46,6 +46,11 @@ class ContractRuleEngine:
             "label": "Gizlilik Sözleşmesi (NDA)",
             "legislation": "6098 sayılı TBK · 6102 sayılı TTK · 6698 KVKK",
         },
+        "satis": {
+            "code": "satis",
+            "label": "Satış Sözleşmesi",
+            "legislation": "6098 sayılı TBK (Satış Sözleşmesi m. 207-281) · 6502 sayılı TKHK",
+        },
     }
 
     # Sözleşme türüne göre zorunlu bölümler ve revize DOCX için örnek taslak maddeler
@@ -147,8 +152,8 @@ class ContractRuleEngine:
         "kira": {
             "TARAFLAR VE KİRALANAN": {
                 "title_keywords": ["taraf", "kiralanan"],
-                "content_keywords": ["kiraya veren", "kiracı"],
-                "require_all_content": True,
+                "content_keywords": ["kiracı", "kiralayan", "kiraya veren"],
+                "require_all_content": False,
                 "level": "RED",
                 "law_reference": "6098 sayılı TBK m. 299",
                 "explanation": "Kiraya veren, kiracı ve kiralanan taşınmazın açık adresi sözleşmede belirtilmelidir.",
@@ -275,6 +280,68 @@ class ContractRuleEngine:
                 "draft_clause": "İşbu sözleşme Türk Hukukuna tabi olup, uyuşmazlıklarda tarafların kararlaştırdığı yer Mahkemeleri ve İcra Daireleri yetkilidir.",
             },
         },
+        "satis": {
+            "TARAFLAR (SATICI VE ALICI)": {
+                "title_keywords": ["taraf", "satıcı", "alıcı"],
+                "content_keywords": ["satıcı", "alıcı"],
+                "require_all_content": True,
+                "level": "RED",
+                "law_reference": "6098 sayılı TBK m. 207",
+                "explanation": "Satıcı ve alıcının açık kimlik/unvan ve tebligat bilgileri sözleşmede yer almalıdır.",
+                "suggestion": "Satıcı ve Alıcının tam unvan, ad-soyad, vergi/TC kimlik ve adres bilgilerini içeren bir 'Taraflar' maddesi ekleyin.",
+                "draft_clause": "İşbu Satış Sözleşmesi, bir tarafta [SATICI UNVANI] (SATICI) ile diğer tarafta [ALICI UNVANI] (ALICI) arasında akdedilmiştir.",
+            },
+            "SATIŞ KONUSU MAL / TAŞINMAZ": {
+                "title_keywords": ["konu", "satılan", "mal", "taşınmaz", "ürün"],
+                "content_keywords": ["satış konusu", "satılan", "taşınmaz", "ürün", "mal", "araç"],
+                "require_all_content": False,
+                "level": "RED",
+                "law_reference": "6098 sayılı TBK m. 207",
+                "explanation": "Satışa konu mal, ürün veya taşınmazın nitelikleri ve miktarı açıkça tanımlanmalıdır.",
+                "suggestion": "Satılanın teknik özelliklerini, miktarını veya tapu/şasi bilgilerini açıkça sözleşmeye ekleyin.",
+                "draft_clause": "Satışın konusu, nitelikleri ve miktarı ekli teknik şartnamede/listede belirtilen malın mülkiyet ve zilyetliğinin Alıcıya devridir.",
+            },
+            "SATIŞ BEDELİ VE ÖDEME": {
+                "title_keywords": ["bedel", "fiyat", "ödeme", "ücret"],
+                "content_keywords": ["satış bedeli", "ödeme", "tutar", "tl", "usd", "eur", "iban"],
+                "require_all_content": False,
+                "level": "RED",
+                "law_reference": "6098 sayılı TBK m. 207 ve m. 232",
+                "explanation": "Satış bedeli, para birimi, KDV durumu ve ödeme vadeleri açıkça belirlenmelidir.",
+                "suggestion": "Toplam satış bedelini, ödeme tarihlerini ve banka/IBAN ödeme koşullarını ekleyin.",
+                "draft_clause": "Toplam satış bedeli KDV dahil/hariç olarak belirlenmiş olup, teslim tarihinde Satıcının yazılı olarak bildirdiği banka hesabına ödenir.",
+            },
+            "TESLİM VE MÜLKİYETİN DEVRİ": {
+                "title_keywords": ["teslim", "devir", "mülkiyet", "hasar"],
+                "content_keywords": ["teslim", "devir", "mülkiyet", "hasar", "zilyetlik"],
+                "require_all_content": False,
+                "level": "YELLOW",
+                "law_reference": "6098 sayılı TBK m. 208 ve m. 210",
+                "explanation": "Satılanın teslim yeri, teslim tarihi ve hasarın geçiş anı düzenlenmemiştir.",
+                "suggestion": "Teslim tarihini, teslim yerini ve hasarın teslim anında Alıcıya geçeceğini düzenleyen bir madde ekleyin.",
+                "draft_clause": "Satılan, belirlenen tarihte ve yerde Alıcıya teslim edilir; 6098 sayılı TBK m. 208 uyarınca yarar ve hasar zilyetliğin devriyle Alıcıya geçer.",
+            },
+            "AYIPTAN SORUMLULUK VE GARANTİ": {
+                "title_keywords": ["ayıp", "garanti", "sorumluluk"],
+                "content_keywords": ["ayıp", "garanti", "iade", "değişim", "kusur"],
+                "require_all_content": False,
+                "level": "YELLOW",
+                "law_reference": "6098 sayılı TBK m. 219-227",
+                "explanation": "Satılanda ortaya çıkabilecek ayıplara karşı bildirim süresi ve seçimlik haklar belirtilmemiştir.",
+                "suggestion": "TBK m. 219-227 kapsamında ayıptan sorumluluk, muayene/ihbar süreleri ve garanti şartlarını ekleyin.",
+                "draft_clause": "Satıcı, satılanın sözleşmede kararlaştırılan niteliklere uygun olmasından ve 6098 sayılı TBK m. 219 vd. uyarınca ayıptan sorumludur.",
+            },
+            "YETKİLİ MAHKEME VE UYUŞMAZLIK": {
+                "title_keywords": ["yetkili mahkeme", "uyuşmazlık", "yetki"],
+                "content_keywords": ["yetkili mahkeme", "mahkemeleri", "icra daireleri", "tüketici", "arabuluculuk"],
+                "require_all_content": False,
+                "level": "YELLOW",
+                "law_reference": "6100 sayılı HMK m. 17",
+                "explanation": "Uyuşmazlık halinde başvurulacak yetkili mahkeme ve icra daireleri belirtilmemiştir.",
+                "suggestion": "Türk Hukukunun uygulanacağını ve yetkili mahkemeleri belirten bir madde ekleyin.",
+                "draft_clause": "İşbu satış sözleşmesinden doğan uyuşmazlıklarda Türk Hukuku uygulanır ve kanunen yetkili Mahkemeler ile İcra Daireleri yetkilidir.",
+            },
+        },
     }
 
     SCORE_WEIGHTS = {
@@ -319,7 +386,7 @@ class ContractRuleEngine:
     }
 
     INVALID_CONTRACT_ERROR = (
-        "Yüklenen belge geçerli bir hukuki sözleşme (İş, Kira veya Gizlilik Sözleşmesi) "
+        "Yüklenen belge geçerli bir hukuki sözleşme (İş, Kira, Gizlilik veya Satış Sözleşmesi) "
         "formatında görünmüyor. Lütfen yalnızca desteklenen sözleşme türlerinden birini yükleyin."
     )
 
@@ -331,8 +398,14 @@ class ContractRuleEngine:
         "işçi",
         "kiracı",
         "kiraya veren",
+        "kiralayan",
+        "kiralanan",
         "gizli bilgi",
         "ifşa eden",
+        "satıcı",
+        "alıcı",
+        "satış bedeli",
+        "satış sözleşmesi",
         "yüklenici",
         "taahhüt",
         "yürürlük",
@@ -344,6 +417,94 @@ class ContractRuleEngine:
         "tbk",
         "4857",
     )
+
+    # İlk sayfa / başlık öncelikli kesin sözleşme türü kalıpları
+    HEADER_TYPE_PATTERNS: dict[str, tuple[str, ...]] = {
+        "kira": (
+            "kira sözleşmesi",
+            "kira kontratı",
+            "kira akdi",
+            "konut kira",
+            "işyeri kira",
+            "taşınmaz kira",
+            "gayrimenkul kira",
+        ),
+        "satis": (
+            "satış sözleşmesi",
+            "alım satım sözleşmesi",
+            "alım-satım sözleşmesi",
+            "taşınmaz satış",
+            "gayrimenkul satış",
+            "araç satış",
+            "satış vaadi sözleşmesi",
+            "mal satış",
+        ),
+        "nda": (
+            "gizlilik sözleşmesi",
+            "gizlilik taahhütnamesi",
+            "gizlilik ve ifşa etmeme",
+            "non-disclosure agreement",
+            "nda sözleşmesi",
+        ),
+        "is": (
+            "iş sözleşmesi",
+            "hizmet sözleşmesi",
+            "belirsiz süreli iş",
+            "belirli süreli iş",
+            "kısmi süreli iş",
+            "iş akdi",
+        ),
+    }
+
+    TYPE_BODY_KEYWORDS: dict[str, tuple[str, ...]] = {
+        "kira": (
+            "kiracı",
+            "kiraya veren",
+            "kiralayan",
+            "kiralanan",
+            "kira bedel",
+            "kira sözleşme",
+            "kira kontrat",
+            "depozito",
+            "tahliye",
+            "mesken",
+            "tüfe",
+        ),
+        "satis": (
+            "satıcı",
+            "alıcı",
+            "satış bedel",
+            "satış sözleşme",
+            "alım satım",
+            "satılan",
+            "mülkiyetin devri",
+            "ayıptan sorumluluk",
+            "teslim tutanağı",
+            "tapu devri",
+            "kapora",
+        ),
+        "nda": (
+            "gizli bilgi",
+            "ifşa eden",
+            "alan taraf",
+            "nda",
+            "gizlilik sözleşmesi",
+            "ticari sır",
+            "gizlilik yükümlülüğü",
+        ),
+        "is": (
+            "işveren",
+            "işçi",
+            "iş sözleşmesi",
+            "deneme süresi",
+            "fazla çalışma",
+            "fazla mesai",
+            "4857",
+            "yıllık ücretli izin",
+            "kıdem tazminatı",
+            "ihbar tazminatı",
+        ),
+    }
 
     def validate_contract_document(
         self, full_text: str, clauses: list[dict[str, Any]]
@@ -365,44 +526,102 @@ class ContractRuleEngine:
         if matched_indicators < 2:
             raise ValueError(self.INVALID_CONTRACT_ERROR)
 
-    def detect_contract_type(self, clauses: list[dict[str, Any]]) -> str:
+    def _detect_explicit_header_type(
+        self, full_text: str, clauses: list[dict[str, Any]]
+    ) -> str | None:
         """
-        Sözleşme içeriğinden türünü ('is', 'kira', 'nda') otomatik tahmin eder.
-        Hiçbir desteklenen türe ait en az 2 anahtar kelime yoksa ValueError fırlatır.
+        Belgenin ilk sayfasındaki üst başlıklara (ilk 10 satır ve ilk 1200 karakter)
+        bakarak sözleşme türünü ('kira', 'satis', 'nda', 'is') doğrudan belirler.
         """
-        combined = _tr_lower(" ".join(f"{c['title']} {c['content']}" for c in clauses))
-        kira_hits = sum(k in combined for k in ["kiracı", "kiraya veren", "kira bedeli", "depozito", "tahliye", "tüfe"])
-        nda_hits = sum(k in combined for k in ["gizli bilgi", "ifşa eden", "alan taraf", "nda", "gizlilik sözleşmesi"])
-        is_hits = sum(k in combined for k in ["işveren", "işçi", "deneme süresi", "fazla çalışma", "fazla mesai", "4857"])
+        source_text = full_text or "\n".join(
+            f"{c.get('title', '')}\n{c.get('content', '')}" for c in (clauses or [])[:3]
+        )
+        lines = [ln.strip() for ln in source_text.splitlines() if ln.strip()]
+        top_title_block = _tr_lower("\n".join(lines[:10]))
+        first_page_block = _tr_lower(source_text[:1800])
 
-        best_hits = max(is_hits, kira_hits, nda_hits)
-        if best_hits < 2:
+        # 1. Öncelik: İlk 10 satırdaki ana başlık
+        top_matches: list[str] = []
+        for ctype, patterns in self.HEADER_TYPE_PATTERNS.items():
+            if any(p in top_title_block for p in patterns):
+                top_matches.append(ctype)
+        if len(top_matches) == 1:
+            return top_matches[0]
+
+        # 2. Öncelik: İlk sayfanın tamamında (ilk 1800 karakter) geçen açık sözleşme adı
+        page_matches: list[str] = []
+        for ctype, patterns in self.HEADER_TYPE_PATTERNS.items():
+            if any(p in first_page_block for p in patterns):
+                page_matches.append(ctype)
+        if len(page_matches) == 1:
+            return page_matches[0]
+
+        return None
+
+    def detect_contract_type(
+        self, clauses: list[dict[str, Any]], full_text: str = ""
+    ) -> str:
+        """
+        Önce belgenin ilk sayfası / başlığına, ardından tüm madde içeriklerine bakarak
+        sözleşme türünü ('is', 'kira', 'nda', 'satis') otomatik tahmin eder.
+        Hiçbir desteklenen türe ait yeterli sinyal yoksa ValueError fırlatır.
+        """
+        clauses_combined = " ".join(f"{c['title']} {c['content']}" for c in clauses)
+        full_lower = _tr_lower(f"{full_text or ''}\n{clauses_combined}")
+        first_page_lower = _tr_lower((full_text or clauses_combined)[:1800])
+
+        header_type = self._detect_explicit_header_type(full_text, clauses)
+
+        scores: dict[str, int] = {}
+        body_hits: dict[str, int] = {}
+        for ctype, keywords in self.TYPE_BODY_KEYWORDS.items():
+            hits_all = sum(1 for k in keywords if k in full_lower)
+            hits_page1 = sum(1 for k in keywords if k in first_page_lower)
+            header_bonus = 10 if header_type == ctype else 0
+            body_hits[ctype] = hits_all
+            scores[ctype] = header_bonus + (hits_page1 * 2) + hits_all
+
+        best_type = max(scores, key=lambda t: scores[t])
+        if header_type and body_hits.get(header_type, 0) >= 1:
+            return header_type
+        if max(body_hits.values()) < 2:
             raise ValueError(self.INVALID_CONTRACT_ERROR)
-
-        if kira_hits >= max(is_hits, nda_hits):
-            return "kira"
-        if nda_hits >= max(is_hits, kira_hits):
-            return "nda"
-        return "is"
+        return best_type
 
     def analyze_clauses(
         self,
         clauses: list[dict[str, Any]],
-        contract_type: str = "is",
+        contract_type: str = "auto",
         full_text: str = "",
     ) -> dict[str, Any]:
         """
         Parçalanmış sözleşme maddelerini önce sözleşme alan doğrulamasından geçirir,
-        seçilen sözleşme türüne göre denetler, maddeler arası mantıksal çelişkileri
-        ve eksik bölümleri tespit eder, revize metin önerileri ile 0-100 arası risk skoru üretir.
+        ilk sayfa başlığı ve içerikten sözleşme türünü tespit eder, maddeler arası
+        mantıksal çelişkileri ve eksik bölümleri çıkarıp 0-100 arası risk skoru üretir.
         """
         self.validate_contract_document(full_text, clauses)
 
-        resolved_type = (
-            self.detect_contract_type(clauses)
-            if contract_type not in self.CONTRACT_TYPE_META
-            else contract_type
-        )
+        if contract_type not in self.CONTRACT_TYPE_META:
+            resolved_type = self.detect_contract_type(clauses, full_text=full_text)
+        else:
+            resolved_type = contract_type
+            # Kullanıcı farklı bir tür seçili bıraksa bile ilk sayfa başlığı açıkça başka bir
+            # sözleşme türünü (örn. "KİRA SÖZLEŞMESİ" veya "SATIŞ SÖZLEŞMESİ") beyan ediyorsa
+            # belgeyi doğru türle analiz et.
+            explicit_header = self._detect_explicit_header_type(full_text, clauses)
+            if explicit_header and explicit_header != resolved_type:
+                combined_lower = _tr_lower(
+                    f"{full_text or ''}\n"
+                    + " ".join(f"{c['title']} {c['content']}" for c in clauses)
+                )
+                header_body_hits = sum(
+                    1
+                    for k in self.TYPE_BODY_KEYWORDS.get(explicit_header, ())
+                    if k in combined_lower
+                )
+                if header_body_hits >= 2:
+                    resolved_type = explicit_header
+
         type_meta = self.CONTRACT_TYPE_META[resolved_type]
 
         clause_results: list[dict[str, Any]] = []
@@ -478,7 +697,9 @@ class ContractRuleEngine:
                     cl["content"], findings, resolved_type
                 )
 
-        missing_clauses = self._check_missing_clauses(clauses, resolved_type)
+        missing_clauses = self._check_missing_clauses(
+            clauses, resolved_type, full_text=full_text
+        )
         for missing in missing_clauses:
             if missing["level"] == "RED":
                 raw_score += self.SCORE_WEIGHTS["MISSING_RED"]
@@ -543,6 +764,84 @@ class ContractRuleEngine:
             findings.extend(self._check_nda_duration_rules(full_lower))
             findings.extend(self._check_nda_penalty_rules(full_lower))
             findings.extend(self._check_nda_broad_liability(full_lower))
+        elif contract_type == "satis":
+            findings.extend(self._check_sales_rules(full_lower))
+            findings.extend(self._check_outdated_legislation_references(full_lower))
+
+        return findings
+
+    # ==================== SATIŞ SÖZLEŞMESİ KURALLARI (TBK) ==================== #
+
+    def _check_sales_rules(self, text: str) -> list[dict[str, Any]]:
+        findings: list[dict[str, Any]] = []
+
+        # 1. Ayıptan sorumsuzluk / ağır kusur sorumsuzluk kaydı (TBK m. 221 & m. 115)
+        if re.search(
+            r"(?:ayıptan\s+sorumlu\s+değildir|hiçbir\s+ayıptan\s+sorumlu|ayıp\s+nedeniyle\s+sorumluluk\s+kabul\s+etmez|"
+            r"olduğu\s+gibi\s+kabul\s+ed(?:er|ilmiş)|iade\s+ve\s+değişim\s+kesinlikle\s+yapılmaz)",
+            text,
+        ):
+            findings.append(
+                {
+                    "rule_id": "SALES_DEFECT_WAIVER_INVALID",
+                    "title": "Ayıptan Sorumsuzluk Kaydı Riski",
+                    "level": "RED",
+                    "law_reference": "6098 sayılı TBK m. 221 ve m. 115",
+                    "detected_value": "Satıcının ayıptan sorumsuzluğu / iade yasağı",
+                    "legal_limit": "Ağır kusurda ayıptan sorumsuzluk anlaşması kesin hükümsüzdür",
+                    "explanation": (
+                        "Satıcı satılanı ayıplı olarak devretmekte ağır kusurlu ise ayıptan sorumluluğu "
+                        "kaldıran veya sınırlayan her türlü anlaşma TBK m. 221 uyarınca kesin hükümsüzdür."
+                    ),
+                    "suggestion": (
+                        "Sorumsuzluk kaydını ağır kusur/hile hariç tutulacak ve TBK m. 219-227 kapsamındaki "
+                        "yasal ayıp haklarını koruyacak şekilde revize edin."
+                    ),
+                }
+            )
+
+        # 2. Teslim öncesi hasarın alıcıya yüklenmesi (TBK m. 208)
+        if re.search(
+            r"teslimden\s+önce.*hasar.*alıcıya\s+aittir|hasar\s+sözleşme\s+imza\s+anında\s+alıcıya\s+geçer",
+            text,
+        ):
+            findings.append(
+                {
+                    "rule_id": "SALES_PRE_DELIVERY_RISK_SHIFT",
+                    "title": "Teslim Öncesi Hasarın Alıcıya Yüklenmesi",
+                    "level": "RED",
+                    "law_reference": "6098 sayılı TBK m. 208",
+                    "detected_value": "Hasarın teslimden önce alıcıya geçmesi",
+                    "legal_limit": "Taşınır satışında hasar zilyetliğin devriyle geçer",
+                    "explanation": (
+                        "TBK m. 208 uyarınca taşınır satışlarında yarar ve hasar kural olarak zilyetliğin devri, "
+                        "taşınmaz satışlarında ise tescil anında alıcıya geçer."
+                    ),
+                    "suggestion": "Yarar ve hasarın teslim/devir anında Alıcıya geçeceğini düzenleyin.",
+                }
+            )
+
+        # 3. Tek taraflı cayma / tüm bedelin irat kaydedilmesi (TBK m. 177-179, m. 182/3)
+        if re.search(
+            r"(?:cayma\s+halinde\s+(?:tüm\s+)?bedel\s+iade\s+edilmez|ödenen\s+tutar(?:lar)?\s+hiçbir\s+şekilde\s+iade\s+edilmez|"
+            r"satıcı\s+dilediği\s+zaman\s+tek\s+taraflı\s+feshedebilir)",
+            text,
+        ):
+            findings.append(
+                {
+                    "rule_id": "SALES_UNFAIR_FORFEITURE_OR_TERMINATION",
+                    "title": "Tek Taraflı Fesih / Bedelin İrat Kaydedilmesi Riski",
+                    "level": "YELLOW",
+                    "law_reference": "6098 sayılı TBK m. 177-179 ve m. 182/3",
+                    "detected_value": "Tek taraflı fesih veya ödenen bedelin tamamının yakılması",
+                    "legal_limit": "Karşılıklı ve orantılı cayma/cezai şart esası",
+                    "explanation": (
+                        "Ödenen bedelin tamamının iadesiz alıkonulması veya yalnızca satıcıya tanınan "
+                        "tek taraflı fesih yetkisi fahiş cezai şart (TBK m. 182/3) ve haksız şart riski doğurur."
+                    ),
+                    "suggestion": "Cayma ve cezai şart hükümlerini her iki taraf için karşılıklı ve orantılı düzenleyin.",
+                }
+            )
 
         return findings
 
@@ -1476,7 +1775,10 @@ class ContractRuleEngine:
     # ------------------------------------------------------------------ #
 
     def _check_missing_clauses(
-        self, clauses: list[dict[str, Any]], contract_type: str
+        self,
+        clauses: list[dict[str, Any]],
+        contract_type: str,
+        full_text: str = "",
     ) -> list[dict[str, Any]]:
         required = self.REQUIRED_SECTIONS_BY_TYPE.get(
             contract_type, self.REQUIRED_SECTIONS_BY_TYPE["is"]
@@ -1484,6 +1786,8 @@ class ContractRuleEngine:
         all_titles = [_tr_lower(c["title"]) for c in clauses]
         all_contents = [_tr_lower(c["content"]) for c in clauses]
         combined_content = "\n".join(all_contents)
+        if full_text:
+            combined_content = f"{_tr_lower(full_text)}\n{combined_content}"
 
         missing: list[dict[str, Any]] = []
         for section_name, cfg in required.items():
@@ -1633,12 +1937,12 @@ class ContractRuleEngine:
         return revised
 
 
-def analyze_contract_file(file_path: str, contract_type: str = "is") -> dict[str, Any]:
+def analyze_contract_file(file_path: str, contract_type: str = "auto") -> dict[str, Any]:
     """Bir .pdf veya .docx sözleşme dosyasını okuyup kural motoruyla analiz eder."""
     full_text = parse_document(file_path)
     clauses = split_into_clauses(full_text)
     engine = ContractRuleEngine()
-    return engine.analyze_clauses(clauses, contract_type=contract_type)
+    return engine.analyze_clauses(clauses, contract_type=contract_type, full_text=full_text)
 
 
 def _print_report(file_path: str, result: dict[str, Any]) -> None:

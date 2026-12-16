@@ -8,12 +8,14 @@ export default function UploadModal({
   onDropFile,
   onLoadSample,
 }) {
-  const [selectedType, setSelectedType] = useState(defaultContractType || "is");
+  const [selectedType, setSelectedType] = useState("auto");
   const [dragOver, setDragOver] = useState(false);
 
   useEffect(() => {
-    setSelectedType(defaultContractType || "is");
-  }, [defaultContractType, isOpen]);
+    if (isOpen) {
+      setSelectedType("auto");
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -63,10 +65,11 @@ export default function UploadModal({
             value={selectedType}
             onChange={(e) => setSelectedType(e.target.value)}
           >
+            <option value="auto">Otomatik Algıla (İlk Sayfadan — Önerilen)</option>
             <option value="is">İş Sözleşmesi</option>
             <option value="kira">Kira Sözleşmesi</option>
             <option value="nda">Gizlilik Sözleşmesi (NDA)</option>
-            <option value="auto">Otomatik Algıla</option>
+            <option value="satis">Satış Sözleşmesi</option>
           </select>
         </div>
 
