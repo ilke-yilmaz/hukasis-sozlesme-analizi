@@ -30,16 +30,18 @@ export default function ClausesPanel({
         <div>
           <div className="doc-title-row">
             <h1 className="doc-title">
-              {report?.document_title || "Sözleşme Yükleniyor..."}
+              {report?.document_title || "Henüz Sözleşme Yüklenmedi"}
             </h1>
-            <span className="doc-type-chip">
-              {report?.contract_type_label || "İş Sözleşmesi"}
-            </span>
+            {report?.contract_type_label && (
+              <span className="doc-type-chip">
+                {report.contract_type_label}
+              </span>
+            )}
           </div>
           <p className="doc-subtitle">
             {report
               ? `${report.analyzed_at || ""} · ${report.applicable_legislation || ""}`
-              : "Mevzuat dayanağını incelemek için bir madde seçin."}
+              : "İnceleme başlatmak için Sözleşmeler sekmesinden bir .pdf veya .docx belgesi yükleyin."}
           </p>
         </div>
         <div className="doc-tools">
@@ -106,7 +108,15 @@ export default function ClausesPanel({
       </div>
 
       <div className="clauses-list">
-        {!filtered.length ? (
+        {!report ? (
+          <div className="finding-box" style={{ marginTop: 12 }}>
+            <p className="finding-desc">
+              Henüz incelenmiş bir sözleşme bulunmuyor. Sol menüdeki{" "}
+              <strong>Sözleşmeler</strong> sekmesinden veya üstteki{" "}
+              <strong>+ Yeni İnceleme</strong> butonundan bir belge yükleyin.
+            </p>
+          </div>
+        ) : !filtered.length ? (
           <div className="finding-box" style={{ marginTop: 12 }}>
             <p className="finding-desc">
               Arama veya filtre kriterlerine uygun madde bulunamadı.

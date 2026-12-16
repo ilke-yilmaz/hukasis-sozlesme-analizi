@@ -275,6 +275,25 @@ body {
   background: var(--green-dot);
 }
 
+.dot-status.idle {
+  background: var(--text-muted);
+  opacity: 0.55;
+}
+
+.brand-btn {
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.14s ease;
+}
+
+.brand-btn:hover {
+  opacity: 0.8;
+}
+
 .topbar-actions {
   display: flex;
   align-items: center;
@@ -296,6 +315,12 @@ body {
   cursor: pointer;
   transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
   border: 1px solid transparent;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .btn-primary {

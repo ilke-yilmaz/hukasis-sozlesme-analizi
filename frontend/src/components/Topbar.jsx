@@ -3,12 +3,10 @@ import { VIEW_LABELS } from "../api/client";
 export default function Topbar({
   activeView,
   fileName,
-  isUploadedDoc,
+  hasReport,
   contractTypeLabel,
   theme,
   onToggleTheme,
-  contractType,
-  onContractTypeChange,
   onOpenUpload,
   onExportDocx,
   onExportPdf,
@@ -26,8 +24,8 @@ export default function Topbar({
           </span>
         </div>
         <div className="file-meta-pill" title="Aktif incelenen belge">
-          <span className="dot-status" />
-          <span>{fileName || "Yükleniyor..."}</span>
+          <span className={`dot-status ${hasReport ? "" : "idle"}`} />
+          <span>{hasReport ? fileName : "Belge yüklenmedi"}</span>
         </div>
       </div>
 
@@ -58,27 +56,11 @@ export default function Topbar({
           )}
         </button>
 
-        {isUploadedDoc ? (
-          <div className="type-badge-static" title="Yüklenen belgenin sözleşme türü">
+        {hasReport && contractTypeLabel && (
+          <div className="type-badge-static" title="Tespit edilen sözleşme türü">
             <span className="type-select-label">Tür</span>
-            <span className="type-badge-value">
-              {contractTypeLabel || "Sözleşme"}
-            </span>
+            <span className="type-badge-value">{contractTypeLabel}</span>
           </div>
-        ) : (
-          <label className="type-select-wrap" htmlFor="topbar-contract-type" title="Örnek Sözleşme Türü">
-            <span className="type-select-label">Tür</span>
-            <select
-              id="topbar-contract-type"
-              className="type-select"
-              value={contractType}
-              onChange={(e) => onContractTypeChange(e.target.value)}
-            >
-              <option value="is">İş Sözleşmesi</option>
-              <option value="kira">Kira Sözleşmesi</option>
-              <option value="nda">Gizlilik Sözleşmesi (NDA)</option>
-            </select>
-          </label>
         )}
 
         <button className="btn btn-outline" type="button" onClick={onOpenUpload}>
@@ -88,13 +70,19 @@ export default function Topbar({
         <button
           className="btn btn-outline"
           type="button"
+          disabled={!hasReport}
           onClick={onExportDocx}
           title="Riskli maddeleri düzeltilmiş Word belgesi indir"
         >
           <span>Revize (.docx)</span>
         </button>
 
-        <button className="btn btn-primary" type="button" onClick={onExportPdf}>
+        <button
+          className="btn btn-primary"
+          type="button"
+          disabled={!hasReport}
+          onClick={onExportPdf}
+        >
           <span>Rapor İndir</span>
         </button>
       </div>

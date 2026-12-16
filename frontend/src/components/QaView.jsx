@@ -51,6 +51,13 @@ export default function QaView({
 
       <div className="card qa-full-card">
         <div className="qa-thread">
+          {!report && !messages.length && (
+            <div className="qa-bubble assistant">
+              Soru sorabilmek için önce <strong>Sözleşmeler</strong> sekmesinden
+              veya <strong>+ Yeni İnceleme</strong> butonundan bir sözleşme (
+              <code>.pdf</code> / <code>.docx</code>) yükleyin.
+            </div>
+          )}
           {messages.map((msg, idx) => {
             if (msg.role === "user") {
               return (
@@ -133,7 +140,7 @@ export default function QaView({
               key={q}
               type="button"
               className="quick-q"
-              disabled={thinking}
+              disabled={!report || thinking}
               onClick={() => onAskQuestion(q)}
             >
               {q}
@@ -146,14 +153,18 @@ export default function QaView({
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Sözleşme hükümleri hakkında sorunuzu yazın..."
+            placeholder={
+              report
+                ? "Sözleşme hükümleri hakkında sorunuzu yazın..."
+                : "Önce bir sözleşme yükleyin..."
+            }
             autoComplete="off"
-            disabled={thinking}
+            disabled={!report || thinking}
           />
           <button
             type="submit"
             className="btn btn-primary"
-            disabled={thinking}
+            disabled={!report || thinking}
           >
             {thinking ? "İnceleniyor..." : "Sorgula"}
           </button>

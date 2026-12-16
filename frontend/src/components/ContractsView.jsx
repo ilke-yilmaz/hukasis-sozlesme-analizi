@@ -1,11 +1,9 @@
 import { useState } from "react";
 
 export default function ContractsView({
-  defaultContractType,
   history,
   onPickFile,
   onDropFile,
-  onLoadSample,
   onOpenHistoryItem,
 }) {
   const [selectedType, setSelectedType] = useState("auto");
@@ -31,8 +29,9 @@ export default function ContractsView({
       <div className="section-heading">
         <h1>Sözleşmeler ve Belge Yükleme</h1>
         <p>
-          Sözleşme türünü seçip <code>.docx</code> veya <code>.pdf</code>{" "}
-          belgenizi yükleyin ya da örnek sözleşmelerle inceleme başlatın.
+          <code>.docx</code> veya <code>.pdf</code> sözleşme belgenizi yükleyin;
+          sistem sözleşme türünü ilk sayfadan otomatik algılayıp mevzuat
+          incelemesini başlatacaktır.
         </p>
       </div>
 
@@ -90,35 +89,6 @@ export default function ContractsView({
             >
               Dosya Seç
             </button>
-          </div>
-
-          <div className="sample-presets">
-            <span className="sample-presets-label">
-              Hazır örnek sözleşmeler:
-            </span>
-            <div className="sample-presets-btns">
-              <button
-                className="btn btn-outline btn-xs"
-                type="button"
-                onClick={() => onLoadSample("is")}
-              >
-                Örnek İş
-              </button>
-              <button
-                className="btn btn-outline btn-xs"
-                type="button"
-                onClick={() => onLoadSample("kira")}
-              >
-                Örnek Kira
-              </button>
-              <button
-                className="btn btn-outline btn-xs"
-                type="button"
-                onClick={() => onLoadSample("nda")}
-              >
-                Örnek Gizlilik (NDA)
-              </button>
-            </div>
           </div>
         </div>
 

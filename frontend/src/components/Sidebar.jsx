@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-export default function Sidebar({ legislation }) {
+export default function Sidebar({ legislation, onResetHome }) {
   const legParts = (
     legislation ||
     "4857 sayılı İş Kanunu · 6098 sayılı TBK · 7036 sayılı İş Mahkemeleri K. · 6698 sayılı KVKK"
@@ -14,7 +14,12 @@ export default function Sidebar({ legislation }) {
   return (
     <aside className="sidebar" aria-label="Ana Menü">
       <div className="sidebar-top">
-        <div className="brand">
+        <button
+          type="button"
+          className="brand brand-btn"
+          onClick={onResetHome}
+          title="Yeni sözleşme yükleme ekranına dön"
+        >
           <div className="brand-mark" aria-hidden="true">
             <svg
               width="20"
@@ -34,7 +39,7 @@ export default function Sidebar({ legislation }) {
             </svg>
           </div>
           <span className="brand-name">HUKASIS</span>
-        </div>
+        </button>
 
         <nav className="nav-list">
           <NavLink to="/panel" className={navClass}>

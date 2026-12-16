@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import {
   analyzeFile,
-  analyzeSample,
   askQuestionApi,
   downloadExportFile,
   fetchAnalysisById,
@@ -34,7 +33,6 @@ export default function App() {
     () => localStorage.getItem("hukasis_theme") || "light"
   );
   const [report, setReport] = useState(null);
-  const [contractType, setContractType] = useState("is");
   const [selectedClauseId, setSelectedClauseId] = useState(null);
   const [pulsedClauseId, setPulsedClauseId] = useState(null);
   const [findingsMode, setFindingsMode] = useState("RED");
@@ -57,7 +55,6 @@ export default function App() {
 
   const fileInputRef = useRef(null);
   const pendingUploadTypeRef = useRef("auto");
-  const initialLoadedRef = useRef(false);
 
   // Tema senkronizasyonu
   useEffect(() => {
@@ -81,7 +78,6 @@ export default function App() {
 
   const applyReport = useCallback((data) => {
     setReport(data);
-    setContractType(data.contract_type || "is");
     const clauses = data.clause_analyses || [];
     const firstRisky =
       clauses.find((c) => c.risk_level === "RED") ||
@@ -108,34 +104,18 @@ export default function App() {
     ]);
   }, []);
 
-  const loadSample = useCallback(
-    async (ctype = "is", redirectToPanel = false) => {
-      setLoading({ active: true, text: "Örnek sözleşme inceleniyor..." });
-      setBanner({ message: "", type: "info" });
-      try {
-        const data = await analyzeSample(ctype);
-        applyReport({ ...data, is_sample: true });
-        if (redirectToPanel) {
-          navigate("/panel");
-        }
-      } catch (err) {
-        setBanner({
-          message: `Örnek sözleşme yüklenemedi: ${err.message}`,
-          type: "error",
-        });
-      } finally {
-        setLoading({ active: false, text: "" });
-      }
-    },
-    [applyReport, navigate]
-  );
-
-  // İlk açılışta yalnızca bir kez örnek İş Sözleşmesini yükle
-  useEffect(() => {
-    if (initialLoadedRef.current) return;
-    initialLoadedRef.current = true;
-    loadSample("is", false);
-  }, [loadSample]);
+  const handleResetHome = useCallback(() => {
+    setReport(null);
+    setSelectedClauseId(null);
+    setPulsedClauseId(null);
+    setFilterLevel("ALL");
+    setSearchQuery("");
+    setFindingsMode("RED");
+    setBanner({ message: "", type: "info" });
+    setMiniQaState({ loading: false, data: null, error: null });
+    setQaMessages([]);
+    navigate("/sozlesmeler");
+  }, [navigate]);
 
   // /sozlesmeler rotası açıldığında geçmişi getir
   useEffect(() => {
@@ -328,23 +308,21 @@ export default function App() {
   return (
     <>
       <div className="app-shell">
-        <Sidebar legislation={report?.applicable_legislation} />
+        <Sidebar
+          legislation={report?.applicable_legislation}
+          onResetHome={handleResetHome}
+        />
 
         <main className="main-area">
           <Topbar
             activeView={activeView}
             fileName={report?.file_name}
-            isUploadedDoc={report?.is_sample === false}
+            hasReport={Boolean(report)}
             contractTypeLabel={report?.contract_type_label}
             theme={theme}
             onToggleTheme={() =>
               setTheme((prev) => (prev === "dark" ? "light" : "dark"))
             }
-            contractType={contractType}
-            onContractTypeChange={(newType) => {
-              setContractType(newType);
-              loadSample(newType, false);
-            }}
             onOpenUpload={() => setUploadModalOpen(true)}
             onExportDocx={handleExportDocx}
             onExportPdf={handleExportPdf}
@@ -357,7 +335,7 @@ export default function App() {
           )}
 
           <Routes>
-            <Route path="/" element={<Navigate to="/panel" replace />} />
+            <Route path="/" element={<Navigate to="/sozlesmeler" replace />} />
             <Route path="/panel" element={panelElement} />
             <Route
               path="/risk-analizi"
@@ -374,11 +352,9 @@ export default function App() {
               path="/sozlesmeler"
               element={
                 <ContractsView
-                  defaultContractType={contractType}
                   history={history}
                   onPickFile={triggerFilePicker}
                   onDropFile={handleUploadFile}
-                  onLoadSample={(t) => loadSample(t, true)}
                   onOpenHistoryItem={handleOpenHistoryItem}
                 />
               }
@@ -395,7 +371,7 @@ export default function App() {
                 />
               }
             />
-            <Route path="*" element={<Navigate to="/panel" replace />} />
+            <Route path="*" element={<Navigate to="/sozlesmeler" replace />} />
           </Routes>
         </main>
       </div>
@@ -415,11 +391,9 @@ export default function App() {
 
       <UploadModal
         isOpen={uploadModalOpen}
-        defaultContractType={contractType}
         onClose={() => setUploadModalOpen(false)}
         onPickFile={triggerFilePicker}
         onDropFile={handleUploadFile}
-        onLoadSample={(t) => loadSample(t, true)}
       />
 
       {loading.active && (

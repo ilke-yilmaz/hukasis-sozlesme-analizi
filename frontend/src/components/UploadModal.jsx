@@ -2,11 +2,9 @@ import { useEffect, useState } from "react";
 
 export default function UploadModal({
   isOpen,
-  defaultContractType,
   onClose,
   onPickFile,
   onDropFile,
-  onLoadSample,
 }) {
   const [selectedType, setSelectedType] = useState("auto");
   const [dragOver, setDragOver] = useState(false);
@@ -106,42 +104,6 @@ export default function UploadModal({
           >
             Bilgisayardan Seç
           </button>
-        </div>
-
-        <div className="modal-samples">
-          <span className="sample-presets-label">Hazır örneklerle incele:</span>
-          <div className="sample-presets-btns">
-            <button
-              className="btn btn-outline btn-xs"
-              type="button"
-              onClick={() => {
-                onClose();
-                onLoadSample("is");
-              }}
-            >
-              İş
-            </button>
-            <button
-              className="btn btn-outline btn-xs"
-              type="button"
-              onClick={() => {
-                onClose();
-                onLoadSample("kira");
-              }}
-            >
-              Kira
-            </button>
-            <button
-              className="btn btn-outline btn-xs"
-              type="button"
-              onClick={() => {
-                onClose();
-                onLoadSample("nda");
-              }}
-            >
-              Gizlilik (NDA)
-            </button>
-          </div>
         </div>
       </div>
     </div>
