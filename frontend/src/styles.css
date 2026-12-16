@@ -1563,6 +1563,10 @@ body {
   align-items: start;
 }
 
+.contracts-layout.single-col {
+  grid-template-columns: minmax(0, 680px);
+}
+
 .dropzone-card {
   padding: 34px 24px;
   text-align: center;

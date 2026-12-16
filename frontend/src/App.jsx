@@ -5,7 +5,6 @@ import {
   askQuestionApi,
   downloadExportFile,
   fetchAnalysisById,
-  fetchHistory,
 } from "./api/client";
 import ClausesPanel from "./components/ClausesPanel";
 import ContractsView from "./components/ContractsView";
@@ -55,6 +54,7 @@ export default function App() {
 
   const fileInputRef = useRef(null);
   const pendingUploadTypeRef = useRef("auto");
+  const sessionReportsRef = useRef({});
 
   // Tema senkronizasyonu
   useEffect(() => {
@@ -117,15 +117,6 @@ export default function App() {
     navigate("/sozlesmeler");
   }, [navigate]);
 
-  // /sozlesmeler rotası açıldığında geçmişi getir
-  useEffect(() => {
-    if (activeView === "contracts") {
-      fetchHistory()
-        .then(setHistory)
-        .catch(() => setHistory([]));
-    }
-  }, [activeView]);
-
   const handleUploadFile = async (file, chosenType) => {
     if (!file) return;
     const lower = file.name.toLowerCase();
@@ -147,7 +138,24 @@ export default function App() {
 
     try {
       const data = await analyzeFile(file, chosenType || "auto");
-      applyReport({ ...data, is_sample: false });
+      const uploadedReport = { ...data, is_sample: false };
+      sessionReportsRef.current[uploadedReport.analysis_id] = uploadedReport;
+      setHistory((prev) => [
+        {
+          analysis_id: uploadedReport.analysis_id,
+          document_title: uploadedReport.document_title,
+          file_name: uploadedReport.file_name,
+          contract_type_label: uploadedReport.contract_type_label,
+          analyzed_at: uploadedReport.analyzed_at,
+          overall_risk_score: uploadedReport.overall_risk_score,
+          overall_risk_level: uploadedReport.overall_risk_level,
+          total_clauses:
+            uploadedReport.summary?.total_clauses ??
+            (uploadedReport.clause_analyses || []).length,
+        },
+        ...prev.filter((item) => item.analysis_id !== uploadedReport.analysis_id),
+      ]);
+      applyReport(uploadedReport);
       navigate("/panel");
     } catch (err) {
       setBanner({
@@ -165,10 +173,16 @@ export default function App() {
   };
 
   const handleOpenHistoryItem = async (analysisId) => {
+    const cached = sessionReportsRef.current[analysisId];
+    if (cached) {
+      applyReport(cached);
+      navigate("/panel");
+      return;
+    }
     setLoading({ active: true, text: "İnceleme kaydı açılıyor..." });
     try {
       const data = await fetchAnalysisById(analysisId);
-      applyReport(data);
+      applyReport({ ...data, is_sample: false });
       navigate("/panel");
     } catch (err) {
       setBanner({ message: err.message, type: "error" });

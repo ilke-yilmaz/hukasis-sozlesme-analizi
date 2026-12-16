@@ -35,7 +35,7 @@ export default function ContractsView({
         </p>
       </div>
 
-      <div className="contracts-layout">
+      <div className={`contracts-layout ${history.length ? "" : "single-col"}`}>
         <div
           className={`card dropzone-card ${dragOver ? "drag-over" : ""}`}
           onDragEnter={handleDragOver}
@@ -92,17 +92,13 @@ export default function ContractsView({
           </div>
         </div>
 
-        <div className="card">
-          <div className="panel-header">
-            <h2>Oturumda İncelenen Belgeler</h2>
-          </div>
-          <div className="history-list">
-            {!history.length ? (
-              <p className="finding-desc">
-                Henüz incelenmiş bir belge bulunmuyor.
-              </p>
-            ) : (
-              history.map((item) => (
+        {history.length > 0 && (
+          <div className="card">
+            <div className="panel-header">
+              <h2>En Son Yapılan İşlemler</h2>
+            </div>
+            <div className="history-list">
+              {history.map((item) => (
                 <div
                   key={item.analysis_id}
                   className="history-item"
@@ -119,10 +115,10 @@ export default function ContractsView({
                     Skor: {item.overall_risk_score}/100
                   </span>
                 </div>
-              ))
-            )}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
